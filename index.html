@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><meta property="og:title" content="曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary -  Kuse AI"><meta property="og:description" content="曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary"><meta property="og:url" content="https://www.kuse.ai/pages/%E6%9B%BC%E8%B0%B75%E5%A4%A94%E5%A4%9C%E7%B2%BE%E7%B7%BB%E8%A1%8C%E7%A8%8B-%7C-Bangkok-Luxury-Itinerary/J8ixKPW8G7VPErKmba5Mpm"><meta property="og:type" content="article"><meta property="og:site_name" content="Kuse AI"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary -  Kuse AI"><meta name="twitter:description" content="曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary"><meta name="twitter:site" content="@kuseHQ"><link rel="canonical" href="https://www.kuse.ai/pages/%E6%9B%BC%E8%B0%B75%E5%A4%A94%E5%A4%9C%E7%B2%BE%E7%B7%BB%E8%A1%8C%E7%A8%8B-%7C-Bangkok-Luxury-Itinerary/J8ixKPW8G7VPErKmba5Mpm"><meta name="description" content="曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary -  Kuse AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <style>
+        :root {
+            --ivory: #FFFEF2;
+            --mist-blue: #B0C4DE;
+            --warm-gold: #D4AF37;
+            --deep-gray: #2C3E50;
+            --light-gold: #F4E4C1;
+            --shadow-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, #FFF8E7 100%);
+            color: var(--deep-gray);
+            overflow-x: hidden;
+        }
+
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--deep-gray) 0%, #34495e 100%);
+            color: var(--ivory);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--warm-gold) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .day-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--warm-gold) var(--light-gold);
+        }
+
+        .day-tab {
+            background: white;
+            border: 2px solid var(--mist-blue);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .day-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--shadow-gold);
+            border-color: var(--warm-gold);
+        }
+
+        .day-tab.active {
+            background: linear-gradient(135deg, var(--warm-gold) 0%, #E6C84A 100%);
+            color: white;
+            border-color: var(--warm-gold);
+            box-shadow: 0 4px 15px var(--shadow-gold);
+        }
+
+        .day-tab h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .day-tab p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .itinerary-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .day-content {
+            display: none;
+        }
+
+        .day-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .itinerary-item {
+            background: linear-gradient(135deg, var(--ivory) 0%, white 100%);
+            border: 2px solid var(--light-gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: move;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .itinerary-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--warm-gold);
+            transition: width 0.3s ease;
+        }
+
+        .itinerary-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px var(--shadow-gold);
+            border-color: var(--warm-gold);
+        }
+
+        .itinerary-item:hover::before {
+            width: 8px;
+        }
+
+        .itinerary-item.sortable-ghost {
+            opacity: 0.4;
+            background: var(--light-gold);
+        }
+
+        .itinerary-item.sortable-drag {
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            transform: rotate(2deg);
+        }
+
+        .item-time {
+            display: inline-block;
+            background: var(--warm-gold);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--deep-gray);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        .item-details {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .meta-tag {
+            background: var(--mist-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .meta-tag.price {
+            background: #4CAF50;
+        }
+
+        .meta-tag.transport {
+            background: #2196F3;
+        }
+
+        .booking-link {
+            display: inline-block;
+            background: var(--warm-gold);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .booking-link:hover {
+            background: #C49B2E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-gold);
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            height: 500px;
+        }
+
+        #map {
+            height: 100%;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .budget-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 2rem;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+        }
+
+        .budget-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gold);
+        }
+
+        .budget-header h2 {
+            font-size: 1.5rem;
+            color: var(--deep-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .currency-toggle {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .currency-btn {
+            background: var(--mist-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .currency-btn.active {
+            background: var(--warm-gold);
+            box-shadow: 0 2px 8px var(--shadow-gold);
+        }
+
+        .budget-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deep-gray);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .budget-item {
+            background: var(--ivory);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid var(--warm-gold);
+        }
+
+        .budget-item-name {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .budget-item-price {
+            font-weight: 600;
+            color: var(--warm-gold);
+        }
+
+        .budget-total {
+            background: linear-gradient(135deg, var(--warm-gold) 0%, #E6C84A 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px var(--shadow-gold);
+        }
+
+        .budget-total h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .budget-total .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .info-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--ivory);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--warm-gold);
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            color: var(--deep-gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            line-height: 1.8;
+        }
+
+        .info-card li::before {
+            content: '•';
+            color: var(--warm-gold);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--deep-gray);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn.secondary {
+            background: var(--mist-blue);
+        }
+
+        .btn.secondary:hover {
+            background: #9BB3CC;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .leaflet-popup-content {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--deep-gray);
+        }
+
+        .popup-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--warm-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-panel {
+                position: static;
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .day-tabs {
+                gap: 0.5rem;
+            }
+
+            .day-tab {
+                min-width: 120px;
+                padding: 0.8rem 1rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .action-buttons,
+            .budget-panel,
+            .day-tabs {
+                display: none;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .itinerary-item {
+                page-break-inside: avoid;
+            }
+        }
+
+        .kuse-branding {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 16px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: var(--deep-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .kuse-branding:hover {
+            background: white;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+            color: var(--warm-gold);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .kuse-branding:hover svg {
+            transform: scale(1.1);
+        }
+    </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary -  Kuse AI","description":"曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary","url":"https://www.kuse.ai/pages/%E6%9B%BC%E8%B0%B75%E5%A4%A94%E5%A4%9C%E7%B2%BE%E7%B7%BB%E8%A1%8C%E7%A8%8B-%7C-Bangkok-Luxury-Itinerary/J8ixKPW8G7VPErKmba5Mpm","author":{"@type":"Organization","name":"Kuse AI"},"publisher":{"@type":"Organization","name":"Kuse AI","url":"https://www.kuse.ai"},"inLanguage":"en","alternateName":"曼谷5天4夜精緻行程 | Bangkok Luxury Itinerary"}</script></head>
+<body>
+    <div class="header">
+        <h1 class="playfair">曼谷5天4夜精緻行程</h1>
+        <p>Bangkok Luxury Itinerary | 探索泰國首都的魅力與風情</p>
+    </div>
+
+    <div class="container">
+        <div class="action-buttons">
+            <button class="btn" onclick="resetItinerary()">
+                <span>🔄</span> 重置行程
+            </button>
+            <button class="btn secondary" onclick="exportItinerary()">
+                <span>📥</span> 匯出行程
+            </button>
+        </div>
+
+        <div class="day-tabs" id="dayTabs">
+            <div class="day-tab active" data-day="1">
+                <h3 class="playfair">Day 1</h3>
+                <p>河畔古蹟巡禮</p>
+            </div>
+            <div class="day-tab" data-day="2">
+                <h3 class="playfair">Day 2</h3>
+                <p>水上市場探索</p>
+            </div>
+            <div class="day-tab" data-day="3">
+                <h3 class="playfair">Day 3</h3>
+                <p>現代曼谷體驗</p>
+            </div>
+            <div class="day-tab" data-day="4">
+                <h3 class="playfair">Day 4</h3>
+                <p>文化深度之旅</p>
+            </div>
+            <div class="day-tab" data-day="5">
+                <h3 class="playfair">Day 5</h3>
+                <p>採購與返程</p>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="itinerary-section">
+                <div class="day-content active" data-day="1">
+                    <div class="sortable-list" id="day1-list">
+                        <div class="itinerary-item" data-lat="13.7500" data-lng="100.4915">
+                            <span class="item-time">09:00 - 11:30</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🏛️</span>
+                                大皇宮 & 玉佛寺
+                            </h3>
+                            <p class="item-details">
+                                泰國最重要的皇家建築群，金碧輝煌的建築與精緻的壁畫令人驚嘆。玉佛寺供奉著泰國最神聖的玉佛像，是必訪的文化聖地。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 500฿</span>
+                                <span class="meta-tag transport">🚇 MRT Sanam Chai 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 2.5 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/The+Grand+Palace" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7465" data-lng="100.4927">
+                            <span class="item-time">12:00 - 14:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🛏️</span>
+                                臥佛寺
+                            </h3>
+                            <p class="item-details">
+                                擁有全泰國最大的臥佛像（長46公尺），金箔覆蓋的佛像莊嚴肅穆。寺內還有傳統泰式按摩學校，可體驗正宗按摩服務。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 200฿</span>
+                                <span class="meta-tag transport">🚶 步行 5 分鐘</span>
+                                <span class="meta-tag">⏱️ 建議停留 2 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Wat+Pho" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7373" data-lng="100.5604">
+                            <span class="item-time">18:30 - 20:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🦀</span>
+                                Savoey 上味泰餐館 (Terminal 21)
+                            </h3>
+                            <p class="item-details">
+                                曼谷超人氣海鮮餐廳，必點招牌咖哩蟹、椒鹽軟殼蟹、蝦醬空心菜。新鮮食材、道地口味，性價比極高。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 人均 600-800฿</span>
+                                <span class="meta-tag transport">🚇 BTS Asok 站</span>
+                                <span class="meta-tag">🕐 營業時間 11:00-22:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Savoey+Terminal+21" target="_blank" class="booking-link">🍽️ 訂位 & 地圖</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7043" data-lng="100.5080">
+                            <span class="item-time">20:30 - 22:30</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🌃</span>
+                                Asiatique 河濱夜市
+                            </h3>
+                            <p class="item-details">
+                                昭披耶河畔的文創夜市，結合購物、美食、娛樂。可搭乘摩天輪欣賞河景夜色，感受曼谷浪漫氛圍。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費入場</span>
+                                <span class="meta-tag transport">🚢 免費接駁船</span>
+                                <span class="meta-tag">🕐 營業時間 17:00-24:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Asiatique" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content" data-day="2">
+                    <div class="sortable-list" id="day2-list">
+                        <div class="itinerary-item" data-lat="13.5189" data-lng="100.0930">
+                            <span class="item-time">07:00 - 10:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🚣</span>
+                                丹能莎朵水上市場
+                            </h3>
+                            <p class="item-details">
+                                泰國最著名的水上市場，搭乘小船穿梭於運河間，品嚐船上小吃、購買新鮮水果與手工藝品，體驗傳統泰式生活。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 200฿ + 船費 100฿</span>
+                                <span class="meta-tag transport">🚐 包車或一日遊</span>
+                                <span class="meta-tag">⏱️ 建議停留 3 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Damnoen+Saduak" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.4090" data-lng="99.9969">
+                            <span class="item-time">11:00 - 13:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🚂</span>
+                                美功鐵道市場
+                            </h3>
+                            <p class="item-details">
+                                世界獨特的鐵道市場，攤販在鐵軌兩旁營業，火車經過時迅速收攤，極具特色。可購買海鮮乾貨與當地小吃。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費參觀</span>
+                                <span class="meta-tag transport">🚐 與水上市場順遊</span>
+                                <span class="meta-tag">⏱️ 建議停留 2 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Maeklong+Railway+Market" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7563" data-lng="100.5018">
+                            <span class="item-time">16:00 - 18:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🎨</span>
+                                松瓦路文青市集 (Soi Somwang)
+                            </h3>
+                            <p class="item-details">
+                                2025最新文青聚集地，充滿藝術氣息的小巷，有特色咖啡廳、手作小店、塗鴉牆，是拍照打卡的絕佳地點。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費參觀</span>
+                                <span class="meta-tag transport">🚇 MRT Hua Lamphong 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 2 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/Soi+Somwang+Bangkok" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7373" data-lng="100.5604">
+                            <span class="item-time">19:00 - 21:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🦞</span>
+                                建興酒家咖哩蟹
+                            </h3>
+                            <p class="item-details">
+                                曼谷老字號海鮮名店，招牌咖哩蟹肉質鮮美、醬汁濃郁。其他推薦：蒜蓉蝦、檸檬魚、空心菜。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 人均 800-1000฿</span>
+                                <span class="meta-tag transport">🚇 多個分店可選</span>
+                                <span class="meta-tag">🕐 營業時間 16:00-23:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/Somboon+Seafood+Bangkok" target="_blank" class="booking-link">🍽️ 訂位 & 地圖</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7611" data-lng="100.5747">
+                            <span class="item-time">21:30 - 23:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🌙</span>
+                                拉差達火車夜市
+                            </h3>
+                            <p class="item-details">
+                                Instagram 熱門打卡點，從停車場頂樓俯瞰五彩繽紛的帳篷海。夜市內有美食、服飾、手工藝品，氛圍熱鬧。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費入場</span>
+                                <span class="meta-tag transport">🚇 MRT Thailand Cultural Centre 站</span>
+                                <span class="meta-tag">🕐 營業時間 17:00-01:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Ratchada+Night+Market" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content" data-day="3">
+                    <div class="sortable-list" id="day3-list">
+                        <div class="itinerary-item" data-lat="13.7460" data-lng="100.5348">
+                            <span class="item-time">10:00 - 13:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🐠</span>
+                                暹羅海洋世界
+                            </h3>
+                            <p class="item-details">
+                                東南亞最大的水族館，位於 Siam Paragon 地下層。可觀賞鯊魚、魟魚、企鵝等海洋生物，還有海底隧道體驗。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 990฿</span>
+                                <span class="meta-tag transport">🚇 BTS Siam 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 3 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Sea+Life+Bangkok" target="_blank" class="booking-link">🎫 購票 & 地圖</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7460" data-lng="100.5348">
+                            <span class="item-time">14:00 - 17:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🛍️</span>
+                                Siam Paragon & Central World 購物
+                            </h3>
+                            <p class="item-details">
+                                曼谷頂級購物中心，國際精品、泰國品牌、美食街應有盡有。Central World 是東南亞最大購物中心之一。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 依個人消費</span>
+                                <span class="meta-tag transport">🚇 BTS Siam / Chit Lom 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 3 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Siam+Paragon" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7240" data-lng="100.5295">
+                            <span class="item-time">17:30 - 19:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🏙️</span>
+                                Mahanakhon SkyWalk
+                            </h3>
+                            <p class="item-details">
+                                泰國最高觀景台（314公尺），360度俯瞰曼谷全景。特別推薦黃昏時段，可欣賞日落與夜景轉換。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 880฿</span>
+                                <span class="meta-tag transport">🚇 BTS Chong Nonsi 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 1.5 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Mahanakhon+SkyWalk" target="_blank" class="booking-link">🎫 購票 & 地圖</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7408" data-lng="100.5480">
+                            <span class="item-time">19:30 - 22:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🍷</span>
+                                Red Sky 高空餐廳
+                            </h3>
+                            <p class="item-details">
+                                位於 Centara Grand 55 樓的露天高空酒吧餐廳，享用精緻料理與調酒，同時欣賞曼谷璀璨夜景。建議提前訂位。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 人均 2000-3000฿</span>
+                                <span class="meta-tag transport">🚇 BTS Chit Lom 站</span>
+                                <span class="meta-tag">🕐 營業時間 17:00-01:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Red+Sky+Bangkok" target="_blank" class="booking-link">🍽️ 訂位 & 地圖</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content" data-day="4">
+                    <div class="sortable-list" id="day4-list">
+                        <div class="itinerary-item" data-lat="13.7437" data-lng="100.4887">
+                            <span class="item-time">09:00 - 11:30</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">⛩️</span>
+                                鄭王廟 (黎明寺)
+                            </h3>
+                            <p class="item-details">
+                                昭披耶河畔的標誌性寺廟，以精美的陶瓷裝飾聞名。可登上主塔欣賞河景，建議早上參觀避開人潮。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 門票 100฿</span>
+                                <span class="meta-tag transport">🚢 渡船過河</span>
+                                <span class="meta-tag">⏱️ 建議停留 2.5 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Wat+Arun" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7445" data-lng="100.5398">
+                            <span class="item-time">12:00 - 13:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🙏</span>
+                                四面佛 (Erawan Shrine)
+                            </h3>
+                            <p class="item-details">
+                                曼谷最靈驗的祈福聖地，位於 Central World 旁，供奉印度教梵天神。許多信眾前來祈求事業、愛情、財富與健康，還願者會請舞者獻舞。24小時開放，香火鼎盛。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費參拜（香燭自由捐獻）</span>
+                                <span class="meta-tag transport">🚇 BTS Chit Lom 站步行3分鐘</span>
+                                <span class="meta-tag">🕐 開放時間 24小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Erawan+Shrine" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7398" data-lng="100.5151">
+                            <span class="item-time">12:30 - 15:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🏮</span>
+                                中國城 & 金佛寺
+                            </h3>
+                            <p class="item-details">
+                                曼谷最古老的華人社區，可品嚐道地中式料理、購買金飾。金佛寺供奉世界最大的金佛像（重5.5噸）。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 金佛寺門票 100฿</span>
+                                <span class="meta-tag transport">🚇 MRT Wat Mangkon 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 2.5 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Wat+Traimit" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7460" data-lng="100.5348">
+                            <span class="item-time">16:00 - 18:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">💆</span>
+                                泰式按摩體驗
+                            </h3>
+                            <p class="item-details">
+                                體驗正宗泰式古法按摩，舒緩旅途疲勞。推薦 Health Land、Let's Relax 等連鎖品牌，品質有保證。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 500-800฿/2小時</span>
+                                <span class="meta-tag transport">🚇 各區均有分店</span>
+                                <span class="meta-tag">⏱️ 建議 2 小時療程</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/Health+Land+Bangkok" target="_blank" class="booking-link">🎫 查詢分店</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7373" data-lng="100.5300">
+                            <span class="item-time">19:00 - 20:30</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🍜</span>
+                                Jeh O Chula 媽媽麵
+                            </h3>
+                            <p class="item-details">
+                                曼谷超人氣平價美食，必點媽媽麵海鮮加蛋、豬頸肉、泰式奶茶。用餐時間常需排隊，但絕對值得等待。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 人均 200-300฿</span>
+                                <span class="meta-tag transport">🚇 MRT Sam Yan 站</span>
+                                <span class="meta-tag">🕐 營業時間 17:00-02:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/Jeh+O+Chula+Bangkok" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7589" data-lng="100.4977">
+                            <span class="item-time">21:00 - 23:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🎉</span>
+                                考山路夜市
+                            </h3>
+                            <p class="item-details">
+                                背包客天堂，充滿異國風情的夜生活街區。有酒吧、街頭美食、紀念品攤位，感受曼谷年輕活力的一面。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費參觀</span>
+                                <span class="meta-tag transport">🚕 計程車或 Grab</span>
+                                <span class="meta-tag">🕐 營業時間 18:00-02:00</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Khao+San+Road" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content" data-day="5">
+                    <div class="sortable-list" id="day5-list">
+                        <div class="itinerary-item" data-lat="13.7990" data-lng="100.5500">
+                            <span class="item-time">09:00 - 13:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🛒</span>
+                                恰圖恰週末市集 (Chatuchak)
+                            </h3>
+                            <p class="item-details">
+                                全球最大的週末市集，超過15,000個攤位！從服飾、手工藝品、古董、寵物到美食應有盡有。最後採購紀念品的絕佳地點。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 免費入場</span>
+                                <span class="meta-tag transport">🚇 BTS Mo Chit / MRT Chatuchak 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 4 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Chatuchak+Weekend+Market" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.7373" data-lng="100.5604">
+                            <span class="item-time">14:00 - 16:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">✈️</span>
+                                Terminal 21 Asok 最後採購
+                            </h3>
+                            <p class="item-details">
+                                以機場航廈為主題的購物中心，每層樓代表不同城市。可購買伴手禮、化妝品、服飾，並在美食街享用最後一餐。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 依個人消費</span>
+                                <span class="meta-tag transport">🚇 BTS Asok / MRT Sukhumvit 站</span>
+                                <span class="meta-tag">⏱️ 建議停留 2 小時</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Terminal+21+Asok" target="_blank" class="booking-link">📍 Google Maps</a>
+                        </div>
+
+                        <div class="itinerary-item" data-lat="13.6900" data-lng="100.7501">
+                            <span class="item-time">17:00 - 19:00</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🛫</span>
+                                前往素萬那普機場
+                            </h3>
+                            <p class="item-details">
+                                建議提前3小時抵達機場。可搭乘機場快線（Airport Rail Link）或預約 Grab/Bolt 前往，避免塞車延誤。
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag price">💰 機場快線 45฿ / Grab 約 300-500฿</span>
+                                <span class="meta-tag transport">🚄 機場快線 Phaya Thai 站</span>
+                                <span class="meta-tag">⏱️ 車程約 30-60 分鐘</span>
+                            </div>
+                            <a href="https://www.google.com/maps/place/Suvarnabhumi+Airport" target="_blank" class="booking-link">📍 機場地圖</a>
+                        </div>
+
+                        <div class="itinerary-item">
+                            <span class="item-time">19:00+</span>
+                            <h3 class="item-title">
+                                <span class="item-icon">🌏</span>
+                                返程回家
+                            </h3>
+                            <p class="item-details">
+                                帶著滿滿的回憶與戰利品，結束精彩的曼谷5天4夜之旅。期待下次再訪泰國！
+                            </p>
+                            <div class="item-meta">
+                                <span class="meta-tag">✨ 旅程圓滿結束</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="budget-panel">
+                <div class="budget-header">
+                    <h2 class="playfair">預算估算</h2>
+                    <div class="currency-toggle">
+                        <button class="currency-btn active" onclick="toggleCurrency('thb')">泰銖 (฿)</button>
+                        <button class="currency-btn" onclick="toggleCurrency('mop')">澳門幣 (MOP$)</button>
+                    </div>
+                </div>
+
+                <div class="budget-category">
+                    <h3 class="category-title">🎫 門票景點</h3>
+                    <div class="budget-item">
+                        <span class="budget-item-name">大皇宮 & 玉佛寺</span>
+                        <span class="budget-item-price" data-thb="500" data-mop="200">500฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">臥佛寺</span>
+                        <span class="budget-item-price" data-thb="200" data-mop="80">200฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">水上市場 (門票+船費)</span>
+                        <span class="budget-item-price" data-thb="300" data-mop="120">300฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">暹羅海洋世界</span>
+                        <span class="budget-item-price" data-thb="990" data-mop="396">990฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Mahanakhon SkyWalk</span>
+                        <span class="budget-item-price" data-thb="880" data-mop="352">880฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">鄭王廟</span>
+                        <span class="budget-item-price" data-thb="100" data-mop="40">100฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">金佛寺</span>
+                        <span class="budget-item-price" data-thb="100" data-mop="40">100฿</span>
+                    </div>
+                </div>
+
+                <div class="budget-category">
+                    <h3 class="category-title">🍽️ 餐飲美食</h3>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Savoey 上味泰餐館</span>
+                        <span class="budget-item-price" data-thb="600-800" data-mop="240-320">600-800฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">建興酒家</span>
+                        <span class="budget-item-price" data-thb="800-1000" data-mop="320-400">800-1000฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Red Sky 高空餐廳</span>
+                        <span class="budget-item-price" data-thb="2000-3000" data-mop="800-1200">2000-3000฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Jeh O Chula 媽媽麵</span>
+                        <span class="budget-item-price" data-thb="200-300" data-mop="80-120">200-300฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">其他餐食 (5天)</span>
+                        <span class="budget-item-price" data-thb="2000-3000" data-mop="800-1200">2000-3000฿</span>
+                    </div>
+                </div>
+
+                <div class="budget-category">
+                    <h3 class="category-title">🚇 交通運輸</h3>
+                    <div class="budget-item">
+                        <span class="budget-item-name">機場快線 (往返)</span>
+                        <span class="budget-item-price" data-thb="90" data-twd="81">90฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">BTS/MRT 交通卡</span>
+                        <span class="budget-item-price" data-thb="500-800" data-twd="450-720">500-800฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Grab/Bolt 叫車</span>
+                        <span class="budget-item-price" data-thb="800-1200" data-twd="720-1080">800-1200฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">水上市場包車</span>
+                        <span class="budget-item-price" data-thb="1000-1500" data-twd="900-1350">1000-1500฿</span>
+                    </div>
+                </div>
+
+                <div class="budget-category">
+                    <h3 class="category-title">🏨 住宿費用</h3>
+                    <div class="budget-item">
+                        <span class="budget-item-name">中檔飯店 (4晚)</span>
+                        <span class="budget-item-price" data-thb="6000-10000" data-twd="5400-9000">6000-10000฿</span>
+                    </div>
+                </div>
+
+                <div class="budget-category">
+                    <h3 class="category-title">💆 其他體驗</h3>
+                    <div class="budget-item">
+                        <span class="budget-item-name">泰式按摩</span>
+                        <span class="budget-item-price" data-thb="500-800" data-twd="450-720">500-800฿</span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">購物預算</span>
+                        <span class="budget-item-price" data-thb="3000-5000" data-twd="2700-4500">3000-5000฿</span>
+                    </div>
+                </div>
+
+                <div class="budget-total">
+                    <h3>總預算範圍</h3>
+                    <div class="amount" id="totalBudget">19,570 - 30,490฿</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">約 NT$ 17,613 - 27,441</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h2 class="playfair" style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem; color: var(--deep-gray);">實用旅遊資訊</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🌤️ 最佳旅遊季節</h3>
+                    <ul>
+                        <li>11月-2月：涼季，氣溫舒適（20-30°C）</li>
+                        <li>3月-5月：熱季，炎熱潮濕（30-40°C）</li>
+                        <li>6月-10月：雨季，午後陣雨頻繁</li>
+                        <li>建議攜帶防曬、雨具、輕便衣物</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🚕 叫車軟體推薦</h3>
+                    <ul>
+                        <li><strong>Grab</strong>：最普及，價格透明，可刷卡</li>
+                        <li><strong>Bolt</strong>：價格較低，新興平台</li>
+                        <li><strong>InDriver</strong>：可議價，適合長途</li>
+                        <li>建議下載多個 APP 比價使用</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>📱 實用泰語短句</h3>
+                    <ul>
+                        <li>你好：สวัสดี (Sawadee)</li>
+                        <li>謝謝：ขอบคุณ (Khob khun)</li>
+                        <li>多少錢：เท่าไหร่ (Tao rai)</li>
+                        <li>便宜一點：ลดหน่อย (Lot noi)</li>
+                        <li>好吃：อร่อย (Aroi)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>⚠️ 重要注意事項</h3>
+                    <ul>
+                        <li>寺廟參觀需穿著長褲/長裙，不可露肩</li>
+                        <li>尊重泰國皇室，避免不當言論</li>
+                        <li>國喪期間建議穿著深色系服裝</li>
+                        <li>部分地區有限酒令，注意營業時間</li>
+                        <li>隨身攜帶護照影本與飯店名片</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>📞 緊急聯絡電話</h3>
+                    <ul>
+                        <li>泰國報警：191</li>
+                        <li>泰國救護車：1669</li>
+                        <li>觀光警察：1155 (有中文服務)</li>
+                        <li>駐泰國台北經濟文化辦事處：+66-2-670-0200</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>💰 匯率與支付</h3>
+                    <ul>
+                        <li>匯率約 1泰銖 = 0.9台幣</li>
+                        <li>建議攜帶現金，部分小店不收卡</li>
+                        <li>SuperRich 換匯所匯率較優</li>
+                        <li>大型商場、餐廳可刷信用卡</li>
+                        <li>可使用 Rabbit Card 搭乘 BTS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://kuse.ai" target="_blank" class="kuse-branding">
+        <span>made with</span>
+        <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"/><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"/></svg>
+    </a>
+
+    <script>
+        let map;
+        let markers = [];
+        let polyline;
+        let currentCurrency = `thb`;
+
+        const defaultItinerary = {
+            day1: [],
+            day2: [],
+            day3: [],
+            day4: [],
+            day5: []
+        };
+
+        function initMap() {
+            map = L.map(`map`).setView([13.7563, 100.5018], 12);
+
+            L.tileLayer(`https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`, {
+                attribution: `© OpenStreetMap contributors`,
+                maxZoom: 18
+            }).addTo(map);
+
+            const goldIcon = L.divIcon({
+                className: `custom-marker`,
+                html: `<div style="background: #D4AF37; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 16px;">📍</div>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+
+            updateMapMarkers();
+        }
+
+        function updateMapMarkers() {
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+
+            if (polyline) {
+                map.removeLayer(polyline);
+            }
+
+            const activeDay = document.querySelector(`.day-content.active`);
+            const items = activeDay.querySelectorAll(`.itinerary-item[data-lat]`);
+            const coordinates = [];
+
+            items.forEach((item, index) => {
+                const lat = parseFloat(item.getAttribute(`data-lat`));
+                const lng = parseFloat(item.getAttribute(`data-lng`));
+
+                if (lat && lng) {
+                    coordinates.push([lat, lng]);
+
+                    const title = item.querySelector(`.item-title`).textContent.trim();
+                    const time = item.querySelector(`.item-time`).textContent;
+
+                    const marker = L.marker([lat, lng], {
+                        icon: L.divIcon({
+                            className: `custom-marker`,
+                            html: `<div style="background: #D4AF37; width: 35px; height: 35px; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: white;">${index + 1}</div>`,
+                            iconSize: [35, 35],
+                            iconAnchor: [17.5, 17.5]
+                        })
+                    }).addTo(map);
+
+                    marker.bindPopup(`
+                        <div class="popup-title">${title}</div>
+                        <div style="font-size: 0.9rem; color: #555;">${time}</div>
+                    `);
+
+                    markers.push(marker);
+
+                    item.addEventListener(`click`, () => {
+                        map.setView([lat, lng], 15);
+                        marker.openPopup();
+                    });
+                }
+            });
+
+            if (coordinates.length > 1) {
+                polyline = L.polyline(coordinates, {
+                    color: `#D4AF37`,
+                    weight: 3,
+                    opacity: 0.7,
+                    dashArray: `10, 5`
+                }).addTo(map);
+
+                map.fitBounds(polyline.getBounds(), { padding: [50, 50] });
+            } else if (coordinates.length === 1) {
+                map.setView(coordinates[0], 13);
+            }
+        }
+
+        document.addEventListener(`DOMContentLoaded`, () => {
+            initMap();
+
+            const dayTabs = document.querySelectorAll(`.day-tab`);
+            dayTabs.forEach(tab => {
+                tab.addEventListener(`click`, () => {
+                    const day = tab.getAttribute(`data-day`);
+
+                    dayTabs.forEach(t => t.classList.remove(`active`));
+                    tab.classList.add(`active`);
+
+                    document.querySelectorAll(`.day-content`).forEach(content => {
+                        content.classList.remove(`active`);
+                    });
+                    document.querySelector(`.day-content[data-day="${day}"]`).classList.add(`active`);
+
+                    updateMapMarkers();
+                });
+            });
+
+            for (let i = 1; i <= 5; i++) {
+                const sortableList = document.getElementById(`day${i}-list`);
+                if (sortableList) {
+                    Sortable.create(sortableList, {
+                        animation: 150,
+                        ghostClass: `sortable-ghost`,
+                        dragClass: `sortable-drag`,
+                        onEnd: function() {
+                            updateMapMarkers();
+                            saveItinerary();
+                        }
+                    });
+                }
+            }
+
+            loadItinerary();
+        });
+
+        function toggleCurrency(currency) {
+            currentCurrency = currency;
+
+            document.querySelectorAll(`.currency-btn`).forEach(btn => {
+                btn.classList.remove(`active`);
+            });
+            event.target.classList.add(`active`);
+
+            const priceElements = document.querySelectorAll(`.budget-item-price`);
+            let minTotal = 0;
+            let maxTotal = 0;
+
+            priceElements.forEach(el => {
+                const thb = el.getAttribute(`data-thb`);
+                const twd = el.getAttribute(`data-twd`);
+
+                if (thb.includes(`-`)) {
+                    const [min, max] = thb.split(`-`).map(v => parseInt(v));
+                    minTotal += min;
+                    maxTotal += max;
+
+                    if (currency === `thb`) {
+                        el.textContent = `${min.toLocaleString()}-${max.toLocaleString()}฿`;
+                    } else {
+                        const [minTwd, maxTwd] = twd.split(`-`).map(v => parseInt(v));
+                        el.textContent = `NT$ ${minTwd.toLocaleString()}-${maxTwd.toLocaleString()}`;
+                    }
+                } else {
+                    const value = parseInt(thb);
+                    minTotal += value;
+                    maxTotal += value;
+
+                    if (currency === `thb`) {
+                        el.textContent = `${value.toLocaleString()}฿`;
+                    } else {
+                        el.textContent = `NT$ ${parseInt(twd).toLocaleString()}`;
+                    }
+                }
+            });
+
+            const totalElement = document.getElementById(`totalBudget`);
+            if (currency === `thb`) {
+                totalElement.innerHTML = `${minTotal.toLocaleString()} - ${maxTotal.toLocaleString()}฿<br><span style="font-size: 0.9rem; opacity: 0.9;">約 NT$ ${Math.round(minTotal * 0.9).toLocaleString()} - ${Math.round(maxTotal * 0.9).toLocaleString()}</span>`;
+            } else {
+                const minTwd = Math.round(minTotal * 0.9);
+                const maxTwd = Math.round(maxTotal * 0.9);
+                totalElement.innerHTML = `NT$ ${minTwd.toLocaleString()} - ${maxTwd.toLocaleString()}<br><span style="font-size: 0.9rem; opacity: 0.9;">約 ${minTotal.toLocaleString()} - ${maxTotal.toLocaleString()}฿</span>`;
+            }
+        }
+
+        function saveItinerary() {
+            const itinerary = {};
+            for (let i = 1; i <= 5; i++) {
+                const items = document.querySelectorAll(`#day${i}-list .itinerary-item`);
+                itinerary[`day${i}`] = Array.from(items).map(item => item.outerHTML);
+            }
+            localStorage.setItem(`bangkokItinerary`, JSON.stringify(itinerary));
+        }
+
+        function loadItinerary() {
+            const saved = localStorage.getItem(`bangkokItinerary`);
+            if (saved) {
+                const itinerary = JSON.parse(saved);
+                for (let i = 1; i <= 5; i++) {
+                    const container = document.getElementById(`day${i}-list`);
+                    if (itinerary[`day${i}`] && itinerary[`day${i}`].length > 0) {
+                        container.innerHTML = itinerary[`day${i}`].join(``);
+                    }
+                }
+                updateMapMarkers();
+            }
+        }
+
+        function resetItinerary() {
+            if (confirm(`確定要重置行程嗎？所有自訂排序將會消失。`)) {
+                localStorage.removeItem(`bangkokItinerary`);
+                location.reload();
+            }
+        }
+
+        function exportItinerary() {
+            const itinerary = {
+                title: `曼谷5天4夜精緻行程`,
+                days: []
+            };
+
+            for (let i = 1; i <= 5; i++) {
+                const items = document.querySelectorAll(`#day${i}-list .itinerary-item`);
+                const dayData = {
+                    day: i,
+                    items: []
+                };
+
+                items.forEach(item => {
+                    const time = item.querySelector(`.item-time`)?.textContent || ``;
+                    const title = item.querySelector(`.item-title`)?.textContent.trim() || ``;
+                    const details = item.querySelector(`.item-details`)?.textContent.trim() || ``;
+
+                    dayData.items.push({ time, title, details });
+                });
+
+                itinerary.days.push(dayData);
+            }
+
+            const dataStr = JSON.stringify(itinerary, null, 2);
+            const dataBlob = new Blob([dataStr], { type: `application/json` });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement(`a`);
+            link.href = url;
+            link.download = `bangkok-itinerary.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+
+            alert(`行程已匯出為 JSON 檔案！`);
+        }
+    </script>
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+</body>
+</html>
